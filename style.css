@@ -422,37 +422,120 @@ html[dir="ltr"] .hero-bg-overlay {
 .btn-secondary:hover { border-color: var(--accent-cyan); background: rgba(15, 23, 42, 0.92); }
 
 /* ==========================================================================
-   ENGINEERING TELEMETRY TICKER
+   REFINED BILINGUAL EDGE-FADED MARQUEE TICKER
    ========================================================================== */
 .telemetry-ticker {
-  background: rgba(8, 12, 20, 0.95);
+  position: relative;
+  direction: ltr;
+  background:
+    radial-gradient(60% 150% at 50% 50%, rgba(56, 189, 248, 0.075), transparent 72%),
+    linear-gradient(180deg, rgba(8, 12, 20, 0.96) 0%, rgba(4, 7, 13, 0.99) 100%);
+  border-top: 1px solid rgba(56, 189, 248, 0.14);
   border-bottom: 1px solid rgba(56, 189, 248, 0.16);
-  padding: 11px 0;
+  padding: clamp(14px, 2.1vw, 24px) 0;
   overflow: hidden;
   white-space: nowrap;
-  direction: ltr;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
 }
 
 .ticker-track {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 24px;
-  font-family: 'Space Grotesk', 'IBM Plex Sans Arabic', monospace;
-  font-size: 0.76rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: var(--text-secondary);
-  animation: tickerScroll 28s linear infinite;
+  width: max-content;
+  animation: tickerScroll 32s linear infinite;
+  will-change: transform;
 }
 
-.ticker-track .sep {
-  color: var(--accent-amber);
-  font-size: 0.65rem;
+.ticker-group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(1.1rem, 2.6vw, 2.6rem);
+  padding-inline-end: clamp(1.1rem, 2.6vw, 2.6rem);
 }
+
+.ticker-group .tk {
+  display: inline-block;
+  font-family: 'Space Grotesk', 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+  font-size: clamp(1.05rem, 2.7vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: #f8fafc;
+  transition: opacity 0.35s ease;
+}
+
+html[lang="ar"] .ticker-group .tk {
+  font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.12rem, 2.9vw, 2.05rem);
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.55;
+}
+
+html[lang="en"] .ticker-group .tk {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.ticker-group .tk-fill {
+  color: #f8fafc;
+  text-shadow: 0 0 24px rgba(148, 197, 255, 0.22);
+}
+
+.ticker-group .tk-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(125, 211, 252, 0.9);
+  text-shadow: 0 0 22px rgba(56, 189, 248, 0.16);
+}
+
+html[lang="ar"] .ticker-group .tk-outline {
+  -webkit-text-stroke-width: 1.4px;
+}
+
+@supports not (-webkit-text-stroke: 1px #000) {
+  .ticker-group .tk-outline { color: #7dd3fc; }
+}
+
+.ticker-group .sep {
+  flex: none;
+  font-family: 'Space Grotesk', 'Cairo', sans-serif;
+  font-size: clamp(0.85rem, 2vw, 1.3rem);
+  line-height: 1;
+  color: var(--accent-amber);
+  opacity: 0.92;
+  transform: translateY(-0.04em);
+  text-shadow: 0 0 14px rgba(249, 115, 22, 0.55);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .telemetry-ticker:hover .ticker-track { animation-play-state: paused; }
+  .telemetry-ticker:hover .tk-fill { opacity: 0.92; }
+}
+
+.telemetry-ticker:active .ticker-track,
+.telemetry-ticker.is-paused .ticker-track { animation-play-state: paused; }
 
 @keyframes tickerScroll {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation-play-state: paused; }
+}
+
+/* The marquee band sits directly on top of the footer on every page */
+.telemetry-ticker + .site-footer,
+.telemetry-ticker + .slim-footer {
+  margin-top: 0;
+  border-top: 0;
 }
 
 /* ==========================================================================

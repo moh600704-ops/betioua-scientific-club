@@ -8,6 +8,7 @@ const translations = {
     brandTitle: "النادي العلمي لمعهد بطيوة",
     brandSub: "BÉTIOUA SCIENTIFIC CLUB",
     navHome: "الرئيسية",
+    navDomains: "المجالات",
     navAbout: "من نحن",
     navInnovators: "المبتكرون",
     navActivities: "النشاطات",
@@ -75,6 +76,12 @@ const translations = {
     footerLocationText: "معهد التكوين المهني — بطيوة، ولاية وهران، الجزائر.",
     footerCopyright: "© 2026 النادي العلمي لمعهد بطيوة — جميع الحقوق محفوظة.",
 
+    // Edge-Faded Bilingual Marquee Ticker
+    marquee1: "الابتكار الصناعي",
+    marquee2: "الأتمتة والروبوتيك",
+    marquee3: "الصيانة الذكية",
+    marquee4: "التطوير الرقمي",
+
     // About Page
     aboutKicker: "التعريف المؤسسي",
     aboutTitle: "عن النادي العلمي لمعهد بطيوة",
@@ -120,6 +127,7 @@ const translations = {
     brandTitle: "Bétioua Scientific Club",
     brandSub: "BÉTIOUA SCIENTIFIC CLUB",
     navHome: "Home",
+    navDomains: "Domains",
     navAbout: "About Us",
     navInnovators: "Innovators",
     navActivities: "Activities",
@@ -187,6 +195,12 @@ const translations = {
     footerLocationText: "Vocational Training Institute — Bétioua, Oran Province, Algeria.",
     footerCopyright: "© 2026 Bétioua Scientific Club — All rights reserved.",
 
+    // Edge-Faded Bilingual Marquee Ticker
+    marquee1: "INNOVATE",
+    marquee2: "BUILD THE FUTURE",
+    marquee3: "INDUSTRIAL TECH",
+    marquee4: "BETIOUA SCIENTIFIC CLUB",
+
     // About Page
     aboutKicker: "Institutional Profile",
     aboutTitle: "About Bétioua Scientific Club",
@@ -243,6 +257,40 @@ function applyLanguage(lang) {
   });
 
   localStorage.setItem("bsc_lang", activeLang);
+}
+
+function initMarqueeTicker() {
+  document.querySelectorAll(".telemetry-ticker").forEach((ticker) => {
+    let resumeTimer = null;
+
+    const pause = () => {
+      clearTimeout(resumeTimer);
+      ticker.classList.add("is-paused");
+    };
+
+    const resume = (delay = 0) => {
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => ticker.classList.remove("is-paused"), delay);
+    };
+
+    // Mouse / pen hover pauses; leaving resumes smoothly.
+    ticker.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "touch") pause();
+    });
+    ticker.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "touch") resume();
+    });
+
+    // Touch: hold pauses the track, releasing lets it glide back into motion.
+    ticker.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch") pause();
+    });
+    const releaseTouch = (e) => {
+      if (e.pointerType === "touch") resume(700);
+    };
+    ticker.addEventListener("pointerup", releaseTouch);
+    ticker.addEventListener("pointercancel", releaseTouch);
+  });
 }
 
 function initHeroTelemetryCanvas() {
@@ -362,6 +410,9 @@ document.addEventListener("DOMContentLoaded", () => {
       );
     });
   }
+
+  // Pause/resume the edge-faded marquee on hover and touch
+  initMarqueeTicker();
 
   // Start lightweight engineering telemetry background on Home
   initHeroTelemetryCanvas();
