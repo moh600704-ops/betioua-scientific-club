@@ -25,45 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <style>
-/* ===== تنسيقات مؤقتة مشتركة: ملف style.css يأتي بعدها فيتغلب عليها ===== */
-:root{--text-secondary:#a9b8cc;--text-muted:#6b7a90}
-*,*::before,*::after{box-sizing:border-box}
-html{background:#05070c;scroll-behavior:smooth}
-body{margin:0;background:#05070c;color:#f8fafc;font-family:'IBM Plex Sans Arabic','Cairo',system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.container{width:min(100% - 32px,1200px);margin-inline:auto}
-.top-header{position:sticky;top:0;z-index:100;height:68px;background:rgba(5,7,12,.86);border-bottom:1px solid rgba(56,189,248,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.header-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand-mark{width:36px;height:36px;flex:none}
-.brand-text{display:flex;flex-direction:column;line-height:1.35;min-width:0}
-.brand-title{font:800 .92rem 'Cairo',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand-sub{font:600 .6rem 'Space Grotesk',sans-serif;color:#38bdf8;letter-spacing:.12em;white-space:nowrap}
-.desktop-nav{display:none;gap:6px}
-.nav-icon-link{position:relative;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--text-secondary);transition:.25s}
-.nav-icon-link svg,.dock-item svg{width:21px;height:21px;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.nav-icon-link:hover,.nav-icon-link.active{color:#38bdf8;background:rgba(56,189,248,.1)}
-.nav-tooltip{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.75rem;padding:3px 10px;border-radius:8px;background:#0b1220;border:1px solid rgba(56,189,248,.3);color:#f8fafc;opacity:0;pointer-events:none;transition:opacity .2s;z-index:5}
-.nav-icon-link:hover .nav-tooltip,.nav-icon-link:focus-visible .nav-tooltip{opacity:1}
-.lang-btn{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.08);color:#f8fafc;font:700 .8rem 'Cairo',sans-serif;cursor:pointer}
-.lang-btn:hover{background:rgba(56,189,248,.18)}
-.telemetry-ticker{direction:ltr;overflow:hidden;padding:18px 0;border-block:1px solid rgba(56,189,248,.14);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.ticker-track{display:flex;width:max-content;animation:tkMove 28s linear infinite}
-.ticker-group{display:flex;align-items:center;gap:28px;padding-right:28px;min-width:max(100vw,760px);justify-content:space-around}
-.tk{font:900 clamp(1.2rem,3vw,2rem) 'Cairo',sans-serif;white-space:nowrap}
-.tk-fill{color:#f8fafc}.tk-outline{color:transparent;-webkit-text-stroke:1px rgba(56,189,248,.85)}
-.sep{color:#f97316}
-@keyframes tkMove{to{transform:translateX(-50%)}}
-.site-footer{border-top:1px solid rgba(56,189,248,.12);background:#04060b}
-.mobile-dock{position:fixed;z-index:100;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:grid;padding:6px;border-radius:22px;background:rgba(8,13,24,.94);border:1px solid rgba(56,189,248,.22);box-shadow:0 12px 34px rgba(0,0,0,.55)}
-.dock-item{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px;border-radius:16px;color:var(--text-secondary);font:600 .66rem 'Cairo',sans-serif;white-space:nowrap}
-.dock-item.active{color:#38bdf8;background:rgba(56,189,248,.12)}
-@media (min-width:768px){.desktop-nav{display:flex}.mobile-dock{display:none}}
-@media (max-width:420px){.brand-title{font-size:.8rem}.brand-sub{font-size:.52rem}}
-@media (prefers-reduced-motion:reduce){.ticker-track{animation:none}}
-</style>
-  <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css" />
   <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('bsc_lang')==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';}}catch(e){}</script>
   <script type="importmap">
   {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
@@ -173,10 +135,10 @@ body.ready .hero-foot>*{animation:nhRise .9s .4s cubic-bezier(.2,.8,.2,1) backwa
 #hero .hint{color:#b8c7da;text-shadow:0 1px 8px #000,0 0 4px #000}
 /* ---------- ميادين الابتكار ---------- */
 #domains{position:relative;padding:clamp(3.4rem,8vw,6rem) 0 4rem;scroll-margin-top:68px;background:radial-gradient(1100px 520px at 50% -8%,rgba(56,189,248,.1),transparent 62%),radial-gradient(700px 420px at 90% 90%,rgba(249,115,22,.07),transparent 60%),#05070c}
-.section-head{text-align:center;max-width:46rem;margin:0 auto clamp(2rem,5vw,3.2rem)}
-.section-head .eyebrow{display:inline-block;padding:.25rem 1rem;border-radius:99px;font-size:.8rem;font-weight:700;color:#38bdf8;border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.07)}
-.section-head h2{font-size:clamp(1.8rem,4.6vw,3rem);font-weight:900;margin:.8rem 0 .4rem;line-height:1.4}
-.section-head p{margin:0;color:var(--nh-muted);line-height:1.9}
+#domains .section-head{text-align:center;max-width:46rem;margin:0 auto clamp(2rem,5vw,3.2rem)}
+#domains .section-head .eyebrow{display:inline-block;padding:.25rem 1rem;border-radius:99px;font-size:.8rem;font-weight:700;color:#38bdf8;border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.07)}
+#domains .section-head h2{font-size:clamp(1.8rem,4.6vw,3rem);font-weight:900;margin:.8rem 0 .4rem;line-height:1.4}
+#domains .section-head p{margin:0;color:var(--nh-muted);line-height:1.9}
 .dom-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(24px,4vw,40px);max-width:960px;margin:0 auto}
 @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
 @keyframes domSpin{to{--a:360deg}}
@@ -221,6 +183,16 @@ body.ready .hero-foot>*{animation:nhRise .9s .4s cubic-bezier(.2,.8,.2,1) backwa
 .mobile-dock.dock-5{grid-template-columns:repeat(5,1fr)}
 @media (max-width:380px){.mobile-dock.dock-5 .dock-item span{font-size:.6rem}}
 
+
+/* صمّام أمان: لا تعتمد هذه الأقسام على style.css */
+#hero,#hero *,#domains,#domains *{box-sizing:border-box}
+/* ---------- الشريط السفلي: خمسة روابط كاملة داخل الشاشة ---------- */
+nav.mobile-dock.dock-5{display:grid !important;grid-template-columns:repeat(5,minmax(0,1fr)) !important;position:fixed !important;box-sizing:border-box !important;left:8px !important;right:8px !important;width:auto !important;min-width:0 !important;max-width:none !important;margin:0 !important;transform:none !important;padding:5px 4px !important;gap:2px !important;overflow:hidden !important}
+nav.mobile-dock.dock-5 .dock-item{display:flex !important;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box !important;width:auto !important;min-width:0 !important;margin:0 !important;padding:6px 1px !important;overflow:hidden !important}
+nav.mobile-dock.dock-5 .dock-item svg{flex:none;width:20px;height:20px}
+nav.mobile-dock.dock-5 .dock-item span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:0 !important;font-size:.62rem !important}
+@media (max-width:359px){nav.mobile-dock.dock-5{left:4px !important;right:4px !important;padding:4px 2px !important;gap:0 !important}nav.mobile-dock.dock-5 .dock-item span{font-size:.56rem !important}}
+@media (min-width:768px){nav.mobile-dock.dock-5{display:none !important}}
 </style>
 </head>
 <body>
@@ -448,7 +420,11 @@ body.ready .hero-foot>*{animation:nhRise .9s .4s cubic-bezier(.2,.8,.2,1) backwa
   };
   setTimeout(function () { if (!done) { document.body.classList.add("no3d"); window.__sceneReady(); } }, 15000);
   document.querySelectorAll('#cta,[data-scroll="domains"]').forEach(function (a) {
-    a.addEventListener("click", function (e) { e.preventDefault(); document.getElementById("domains").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      document.getElementById("domains").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      try { history.replaceState(null, "", "#domains"); } catch (err) {}
+    });
   });
 })();
 </script>
